@@ -1,3 +1,5 @@
+> Archived launch post for v0.1.0. Command names and setup have changed since; see the README.
+
 # LinkedIn Post — Claude Code Ops Commands
 
 ---
@@ -10,7 +12,7 @@ Four tabs. Four logins. Four chances to forget one and have stale data in your n
 
 So I built 8 slash commands for Claude Code that do it from one terminal:
 
-```
+```text
  You type         What happens
 ─────────────────────────────────────────
  /status          → Recon across all projects
@@ -39,4 +41,4 @@ Open source. MIT licensed. 8 markdown files you can customize in 10 minutes.
 
 ---
 
-*#ClaudeCode #AI #DevOps #EngineeringLeadership #Productivity #OpenSource #CodeBloodedAI*
+Tags: `#ClaudeCode #AI #DevOps #EngineeringLeadership #Productivity #OpenSource #CodeBloodedAI`

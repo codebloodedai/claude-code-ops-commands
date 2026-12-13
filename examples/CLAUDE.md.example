@@ -1,0 +1,24 @@
+# Ops file (example)
+
+Your source of truth for priorities, tasks and repos. Claude Code loads `~/CLAUDE.md` at session start. Point `ops_file` elsewhere in `~/.claude/ops.config.md` if you prefer.
+
+## Priorities
+
+### Reliability
+
+- [x] Set up uptime monitoring `(You)` — *completed 2026-02-27*
+- [ ] Ship app logs into monitoring `(You)` `10%` <!-- planner:TASK_ID_HERE -->
+- [ ] Rotate shared credentials `(You)` `75%` <!-- planner:TASK_ID_HERE -->
+
+### Automation
+
+- [ ] Automate onboarding checklist `(Team)` `0%`
+
+Bullets with a `<!-- planner:... -->` anchor are synced by the Planner integration. Bullets without one are left alone. Run `/planner-link` to add anchors.
+
+## Repos
+
+| Repo | Path |
+| --- | --- |
+| project-alpha | ~/code/project-alpha |
+| notes-site | ~/code/notes-site |
