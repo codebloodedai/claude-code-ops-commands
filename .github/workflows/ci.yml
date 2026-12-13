@@ -1,0 +1,15 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    uses: codebloodedai/.github/.github/workflows/reusable-lint.yml@main
+    with:
+      markdown: true
