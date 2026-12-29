@@ -3,9 +3,15 @@
 [![CI](https://github.com/codebloodedai/claude-code-ops-commands/actions/workflows/ci.yml/badge.svg)](https://github.com/codebloodedai/claude-code-ops-commands/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Commands and skills for Claude Code that keep your daily log, project notes and task list in sync from one terminal session. They're Markdown prompts, not scripts, so you can read and change all of them.
+Run Markdown slash commands and skills in Claude Code to review project status, keep daily notes and save session checkpoints. Start with a local notes folder. Planner and dashboard integrations are optional.
 
-I built these for my own workflow and cleaned them up so they work with yours.
+## A first session
+
+1. Run `/status` to read your configured project list and Git state.
+2. Run `/today` to open or create your daily log.
+3. Run `/checkpoint` at the end of the session. Review the proposed changes before confirming.
+
+[Minimal configuration](examples/ops.config.minimal.md) · [All settings](docs/config.md) · [Session briefing with Claude Codestart](https://github.com/codebloodedai/claude-codestart)
 
 ## What's here
 
@@ -30,13 +36,15 @@ docs/config.md              every config key and its default
 
 ## Install
 
+Run these commands from the repository root. Back up any same-named commands or skills before copying. The examples preserve an existing `ops.config.md`.
+
 Core (macOS, Linux, Git Bash):
 
 ```bash
 mkdir -p ~/.claude/commands ~/.claude/skills
 cp core/commands/*.md ~/.claude/commands/
 cp -r core/skills/* ~/.claude/skills/
-cp examples/ops.config.minimal.md ~/.claude/ops.config.md
+test -e ~/.claude/ops.config.md || cp examples/ops.config.minimal.md ~/.claude/ops.config.md
 ```
 
 Windows PowerShell:
@@ -45,7 +53,9 @@ Windows PowerShell:
 New-Item -ItemType Directory -Force "$HOME\.claude\commands", "$HOME\.claude\skills" | Out-Null
 Copy-Item core\commands\*.md "$HOME\.claude\commands\"
 Copy-Item -Recurse core\skills\* "$HOME\.claude\skills\"
-Copy-Item examples\ops.config.minimal.md "$HOME\.claude\ops.config.md"
+if (!(Test-Path -LiteralPath "$HOME\.claude\ops.config.md")) {
+    Copy-Item examples\ops.config.minimal.md "$HOME\.claude\ops.config.md"
+}
 ```
 
 Then edit `~/.claude/ops.config.md` to point at your notes folder and ops file.
@@ -55,7 +65,7 @@ Add an integration by copying its `commands/` and `skills/` the same way, then s
 ## How it fits together
 
 - **Config, not hard-coded paths.** Everything reads `~/.claude/ops.config.md`. Missing keys fall back to defaults ([docs/config.md](docs/config.md)).
-- **One confirmation.** Nothing writes until you say yes.
+- **Checkpoints.** Review proposed checkpoint changes before confirming. The `/today` command can create a missing daily note.
 - **Anchors, not title matching.** Synced bullets carry `<!-- planner:TASK_ID -->`, which survives renames and rewording.
 - **Each target fails alone.** If the dashboard is down, your notes still get written.
 - **No secrets in config.** Tokens come from an environment variable you name.
